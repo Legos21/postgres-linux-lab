@@ -1,0 +1,35 @@
+﻿# Terraform - estado y cache
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+.terraform/
+.terraform.lock.hcl
+crash.log
+crash.*.log
+
+# Terraform - variables con valores reales (NO subir)
+*.tfvars
+*.tfvars.json
+# Excepcion: el ejemplo SI se sube
+!terraform.tfvars.example
+!*.tfvars.example
+
+# Credenciales y claves
+*.pem
+*.key
+credentials.json
+service-account*.json
+
+# Logs PowerShell y locales
+*.log
+vm-menu.log
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp

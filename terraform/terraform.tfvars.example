@@ -1,0 +1,23 @@
+# Copia este archivo como terraform.tfvars y rellena los valores reales.
+# terraform.tfvars NO se sube al repositorio (esta en .gitignore).
+# Este archivo (.example) SI se sube.
+
+project_id       = "postgres-linux-lab"
+region           = "europe-southwest1"
+zone             = "europe-southwest1-a"
+
+vm_name          = "postgres-linux-vm"
+machine_type     = "e2-small"
+disk_size_gb     = 20
+
+# Imagen base del SO (Ubuntu 22.04 LTS, sin licencia de pago)
+image_family     = "ubuntu-2204-lts"
+image_project    = "ubuntu-os-cloud"
+
+# CIDR de tu IP publica con mascara /32. Obtener con:
+#   (Invoke-WebRequest -Uri "https://ifconfig.me/ip" -UseBasicParsing).Content
+allowed_ssh_cidr = "X.X.X.X/32"
+
+# Tags de red (firewall rules las consumen)
+# Solo SSH restringido. PostgreSQL (5432) NO se expone, se accede por tunel SSH.
+network_tags     = ["postgres", "ssh-restricted"]
